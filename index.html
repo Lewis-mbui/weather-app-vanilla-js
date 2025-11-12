@@ -7,6 +7,81 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <main>
+      <div class="container">
+        <header>
+          <div class="input-group">
+            <input placeholder="Enter city name" type="text" />
+            <button>Search</button>
+          </div>
+          <div class="header__text">
+            <h1>Nairobi</h1>
+            <p>Wednesday, 12 November 2025</p>
+            <p>01:02 PM</p>
+          </div>
+        </header>
+
+        <section class="weather">
+          <div class="summary">
+            <p class="temp-value">24</p>
+            <div class="summary__container">
+              <p class="units">°C | °F</p>
+              <p class="summary__description">Broken clouds</p>
+            </div>
+          </div>
+          <div class="stats-container">
+            <img src="/assets/icons/04d.svg" alt="" />
+            <div class="stats">
+              <div class="stat">
+                <img src="/assets/icons/feels-like.svg" alt="" />
+                <p>Feels like: 24°C</p>
+              </div>
+              <div class="stat">
+                <img src="/assets/icons/humidity.svg" alt="" />
+                <p>Humidity: 43%</p>
+              </div>
+              <div class="stat">
+                <img src="/assets/icons/wind.svg" alt="" />
+                <p>Wind: 6km/h</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="forecasts">
+          <div class="forecast">
+            <p class="day">Thursday</p>
+            <img src="/assets/icons/11d.svg" alt="" class="forecast__image" />
+            <p class="temp-range">23° - 14°</p>
+            <p class="forecast__description">Clear sky</p>
+          </div>
+          <div class="forecast">
+            <p class="day">Thursday</p>
+            <img src="/assets/icons/02d.svg" alt="" class="forecast__image" />
+            <p class="temp-range">23° - 14°</p>
+            <p class="forecast__description">Clear sky</p>
+          </div>
+          <div class="forecast">
+            <p class="day">Thursday</p>
+            <img src="/assets/icons/03d.svg" alt="" class="forecast__image" />
+            <p class="temp-range">23° - 14°</p>
+            <p class="forecast__description">Clear sky</p>
+          </div>
+          <div class="forecast">
+            <p class="day">Thursday</p>
+            <img src="/assets/icons/09d.svg" alt="" class="forecast__image" />
+            <p class="temp-range">23° - 14°</p>
+            <p class="forecast__description">Clear sky</p>
+          </div>
+          <div class="forecast">
+            <p class="day">Thursday</p>
+            <img src="/assets/icons/02d.svg" alt="" class="forecast__image" />
+            <p class="temp-range">23° - 14°</p>
+            <p class="forecast__description">Clear sky</p>
+          </div>
+        </section>
+      </div>
+    </main>
     <script src="scripts/app.js"></script>
   </body>
 </html>
