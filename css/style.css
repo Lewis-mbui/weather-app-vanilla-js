@@ -66,3 +66,7 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+body {
+  font-family: 'Poppins';
+}
