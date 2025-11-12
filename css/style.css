@@ -1,3 +1,10 @@
+:root {
+  --clr-primary: hsl(236, 69%, 37%);
+  --clr-neutral-100: #fff;
+  
+  --grad-container: linear-gradient(hsl(216, 64%, 47%), hsl(220, 56%, 70%));
+}
+
 /* RESET STYLES */
 /* Box sizing rules */
 *,
