@@ -2,7 +2,7 @@
   --clr-primary: hsl(236, 69%, 37%);
   --clr-neutral-100: #fff;
   
-  --grad-container: linear-gradient(hsl(216, 64%, 47%), hsl(220, 56%, 70%));
+  --grad-container: linear-gradient(hsl(210, 100%, 48%), hsl(220, 56%, 70%));
 }
 
 /* RESET STYLES */
@@ -76,4 +76,43 @@ svg {
 
 body {
   font-family: 'Poppins';
+}
+
+main {
+  min-height: 100vh;
+  background-image: url(/assets/images/fullpage-bg.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  padding-block: 10vh;
+  position: relative;
+  z-index: -2;
+}
+
+.container {
+  width: 90%;
+  margin-inline: auto;
+  outline: 2px solid red;
+  position: relative;
+  padding: 2rem;
+  color: var(--clr-neutral-100);
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad-container);
+  opacity: .6;
+  z-index: -1;
+}
+
+.input-group {
+  display: flex;
+  width: 100%;
+}
+
+.input-group input {
+  flex: 1;
+  width: 100%;
 }
