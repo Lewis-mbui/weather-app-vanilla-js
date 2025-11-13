@@ -2,7 +2,6 @@
 const weather = {};
 
 const apiKey = '21da1e6135372787111d84cdb752d862';
-let weatherUrl = `https://api.openweathermap.org/data/2.5/weather?appid=${apiKey}&units=metric`;
 let forecastUrl = `api.openweathermap.org/data/2.5/forecast?appid=${apiKey}&units=metric`;
 
 // DOM
@@ -23,8 +22,25 @@ const errorContainer = document.querySelector('.js-error-container');
 
 // HELPER FUNCTIONS
 async function fetchWeatherData(cityName) {
-  weatherUrl += `&q=${cityName}`
-  return await fetch(weatherUrl)
+  let weatherUrl = `https://api.openweathermap.org/data/2.5/weather?appid=${apiKey}&units=metric`;
+  weatherUrl += `&q=${cityName}`;
+  try {
+    const response = await fetch(weatherUrl);
+
+    if (!response.ok) {
+      if (response.status >= 400 && response.status < 500)
+        throw new Error('user error');
+      if (response.status >= 500)
+        throw new Error('network error');
+      throw new Error('unexpected');
+    } else return response;
+  } catch (error) {
+    if (error.message === 'network error') {
+      displayError("Server error: try again later.")
+    } else if (error.message === 'user error') {
+      displayError("Client error: please check your input or API key.")
+    } else displayError('Unexpected error: try again later');
+  }
 }
 
 async function setWeather(response) {
@@ -42,6 +58,8 @@ function displayError(message) {
   setTimeout(() => {
     appContainer.classList.toggle('loading', false);
     appContainer.classList.toggle('error');
+    cityInput.focus();
+    cityInput.setSelectionRange(cityInput.value.length, cityInput.value.length);
     errorContainer.innerText = message;
   }, 1000);
 }
@@ -59,30 +77,28 @@ function render() {
 
 // EVENT LISTENERS
 document.addEventListener('DOMContentLoaded', async () => {
-  try {
+  appContainer.classList.toggle('loading');
+  const response = await fetchWeatherData(`nyeri`);
+  await setWeather(response);
+
+  setTimeout(() => {
     appContainer.classList.toggle('loading');
-    const response = await fetchWeatherData(`nyeri`);
+  }, 1000);
+  console.log(weather);
+  render();
+});
 
-    if (!response.ok) {
-      if (response.status >= 400 && response.status < 500)
-        throw new Error('user error');
-      if (response.status >= 500)
-        throw new Error('network error');
-      throw new Error('unexpected');
-    }
+searchButton.addEventListener('click', async () => {
+  const city = cityInput.value.trim();
+  appContainer.classList.toggle('error', false);
+  appContainer.classList.toggle('loading');
+  const response = await fetchWeatherData(city);
+  await setWeather(response);
 
-    await setWeather(response);
-    setTimeout(() => {
-      appContainer.classList.toggle('loading');
-    }, 1000);
-    console.log(weather);
-    render();
-
-  } catch(error) {
-    if (error.message === 'network error') {
-      displayError("Server error: try again later.")
-    } else if (error.message === 'user error') {
-      displayError("Client error: please check your input or API key.")
-    } else displayError('Unexpected error: try again later');
-  }
+  setTimeout(() => {
+    appContainer.classList.toggle('loading');
+    cityInput.value = '';
+  }, 1000);
+  console.log(weather);
+  render();
 });
