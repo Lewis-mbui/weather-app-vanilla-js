@@ -27,3 +27,16 @@ export function formatLocalDateTime(dt, timezone) {
 
   return { dateStr, timeStr, fullDateTime: `${dateStr} | ${timeStr}` };
 }
+
+export function isDay(timeStr) {
+  const h = Number(timeStr[0] + timeStr[1]);
+  const lower = timeStr.toLowerCase();
+  
+  if (lower.includes('p')) {
+    return (h === 12 || h < 7)
+  }
+  
+  if (lower.includes('a')) {
+    return (h >= 6 && h < 12)
+  }
+}

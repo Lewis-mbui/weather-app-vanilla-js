@@ -1,4 +1,4 @@
-import { formatLocalDateTime } from "./utils/date.js";
+import { formatLocalDateTime, isDay } from "./utils/date.js";
 
 // MODEL/DATA
 const weather = loadWeather() || {};
@@ -79,6 +79,8 @@ function displayError(message) {
 
 // RENDERING
 function render() {
+  const timeOfDay = isDay(weather.time) ? 'day' : 'night';
+
   cityTag.innerText = weather.city;
   tempTag.innerText = Math.round(weather.temp);
   descriptionTag.innerText = weather.description;
@@ -88,6 +90,7 @@ function render() {
   windspeedSpan.innerText = Math.round(weather.windspeed);
   dateTag.innerText = weather.date;
   timeTag.innerText = weather.time;
+  appContainer.style.background = `url(/assets/images/background-${timeOfDay}.png)`;
 }
 
 // EVENT LISTENERS
