@@ -14,47 +14,51 @@
   </head>
   <body>
     <main>
-      <div class="container loadin">
+      <div class="container">
         <header class="header">
           <div class="input-group">
-            <input placeholder="Enter city name" type="text" />
-            <button>Search</button>
+            <input
+              class="js-city-input"
+              placeholder="Enter city name"
+              type="text"
+            />
+            <button class="js-search">Search</button>
           </div>
           <div class="header__text">
-            <h1 class="city">Nairobi</h1>
-            <p class="date">Wednesday, 12 November 2025</p>
-            <p class="time">01:02 PM</p>
+            <h1 class="city js-city">Nairobi</h1>
+            <p class="date js-date">Wednesday, 12 November 2025</p>
+            <p class="time js-time">01:02 PM</p>
           </div>
         </header>
 
         <section class="weather">
           <div class="summary">
-            <p class="temp-value">24</p>
+            <p class="temp-value js-temp-value">24</p>
             <div class="summary__container">
               <p class="units">°C | °F</p>
-              <p class="summary__description">Broken clouds</p>
+              <p class="summary__description js-description">Broken clouds</p>
             </div>
           </div>
           <div class="stats-container">
-            <img src="/assets/icons/04d.svg" alt="" />
+            <img class="js-weather-icon" src="/assets/icons/04d.svg" alt="" />
             <div class="stats">
               <div class="stat">
                 <img src="/assets/icons/feels-like.svg" alt="" />
-                <p>Feels like: 24°C</p>
+                <p>Feels like: <span class="js-feel-temp">24</span>°C</p>
               </div>
               <div class="stat">
                 <img src="/assets/icons/humidity.svg" alt="" />
-                <p>Humidity: 43%</p>
+                <p>Humidity: <span class="js-humidity">43</span>%</p>
               </div>
               <div class="stat">
                 <img src="/assets/icons/wind.svg" alt="" />
-                <p>Wind: 6km/h</p>
+                <p>Wind: <span class="js-windspeed">6</span>km/h</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="forecasts">
+        <section class="forecasts js-forecasts">
           <div class="forecast">
             <p class="day">Thursday</p>
             <img src="/assets/icons/11d.svg" alt="" class="forecast__image" />
