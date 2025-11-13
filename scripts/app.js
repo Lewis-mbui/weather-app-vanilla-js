@@ -6,6 +6,7 @@ let weatherUrl = `https://api.openweathermap.org/data/2.5/weather?appid=${apiKey
 let forecastUrl = `api.openweathermap.org/data/2.5/forecast?appid=${apiKey}&units=metric`;
 
 // DOM
+const appContainer = document.querySelector('.js-container');
 const cityInput = document.querySelector('.js-city-input');
 const searchButton = document.querySelector('.js-search');
 const cityTag = document.querySelector('.js-city');
@@ -20,6 +21,29 @@ const windspeedSpan = document.querySelector('.js-windspeed');
 const forecastsContainer = document.querySelector('.js-forecasts');
 
 // HELPER FUNCTIONS
-async function fetchWeatherData() {
-
+async function fetchWeatherData(cityName) {
+  weatherUrl += `&q=${cityName}`
+  return await fetch(weatherUrl)
 }
+
+async function setWeather(rawData) {
+  const parsed = await rawData.json();
+  weather.description = parsed.weather[0].description;
+  weather.icon = `/assets/icons/${parsed.weather[0].icon}.svg`;
+  weather.temp = parsed.main.temp;
+  weather.feelTemp = parsed.main['feels_like'];
+  weather.humidity = parsed.main.humidity;
+  weather.windspeed = parsed.wind.speed;
+  weather.city = parsed.name;
+}
+
+// EVENT LISTENERS
+document.addEventListener('DOMContentLoaded', async () => {
+  appContainer.classList.toggle('loading');
+  const raw = await fetchWeatherData('nairobi');
+  await setWeather(raw);
+  setTimeout(() => {
+    appContainer.classList.toggle('loading');
+  }, 1000);
+  console.log(weather);
+});
