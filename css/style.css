@@ -149,6 +149,7 @@ main {
   font-size: 2.7rem;
   font-weight: 600;
   line-height: 1;
+  margin-bottom: .5rem;
 }
 
 .date, .time {

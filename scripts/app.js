@@ -19,6 +19,7 @@ const feelTempSpan = document.querySelector('.js-feel-temp');
 const humiditySpan = document.querySelector('.js-humidity');
 const windspeedSpan = document.querySelector('.js-windspeed');
 const forecastsContainer = document.querySelector('.js-forecasts');
+const errorContainer = document.querySelector('.js-error-container');
 
 // HELPER FUNCTIONS
 async function fetchWeatherData(cityName) {
@@ -26,8 +27,8 @@ async function fetchWeatherData(cityName) {
   return await fetch(weatherUrl)
 }
 
-async function setWeather(rawData) {
-  const parsed = await rawData.json();
+async function setWeather(response) {
+  const parsed = await response.json();
   weather.description = parsed.weather[0].description;
   weather.icon = `/assets/icons/${parsed.weather[0].icon}.svg`;
   weather.temp = parsed.main.temp;
@@ -35,6 +36,14 @@ async function setWeather(rawData) {
   weather.humidity = parsed.main.humidity;
   weather.windspeed = parsed.wind.speed;
   weather.city = parsed.name;
+}
+
+function displayError(message) {
+  setTimeout(() => {
+    appContainer.classList.toggle('loading', false);
+    appContainer.classList.toggle('error');
+    errorContainer.innerText = message;
+  }, 1000);
 }
 
 // RENDERING
@@ -49,14 +58,31 @@ function render() {
 }
 
 // EVENT LISTENERS
-
 document.addEventListener('DOMContentLoaded', async () => {
-  appContainer.classList.toggle('loading');
-  const raw = await fetchWeatherData('cape town');
-  await setWeather(raw);
-  setTimeout(() => {
+  try {
     appContainer.classList.toggle('loading');
-  }, 1000);
-  console.log(weather);
-  render();
+    const response = await fetchWeatherData(`nyeri`);
+
+    if (!response.ok) {
+      if (response.status >= 400 && response.status < 500)
+        throw new Error('user error');
+      if (response.status >= 500)
+        throw new Error('network error');
+      throw new Error('unexpected');
+    }
+
+    await setWeather(response);
+    setTimeout(() => {
+      appContainer.classList.toggle('loading');
+    }, 1000);
+    console.log(weather);
+    render();
+
+  } catch(error) {
+    if (error.message === 'network error') {
+      displayError("Server error: try again later.")
+    } else if (error.message === 'user error') {
+      displayError("Client error: please check your input or API key.")
+    } else displayError('Unexpected error: try again later');
+  }
 });
