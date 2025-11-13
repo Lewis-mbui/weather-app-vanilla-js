@@ -102,3 +102,7 @@ searchButton.addEventListener('click', async () => {
   console.log(weather);
   render();
 });
+
+cityInput.addEventListener('keyup', (e) => {
+  if (e.key === 'Enter') searchButton.click();
+});
