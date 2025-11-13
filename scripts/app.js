@@ -1,5 +1,5 @@
 // MODEL/DATA
-const weather = {};
+const weather = loadWeather() || {};
 
 const apiKey = '21da1e6135372787111d84cdb752d862';
 let forecastUrl = `api.openweathermap.org/data/2.5/forecast?appid=${apiKey}&units=metric`;
@@ -21,6 +21,14 @@ const forecastsContainer = document.querySelector('.js-forecasts');
 const errorContainer = document.querySelector('.js-error-container');
 
 // HELPER FUNCTIONS
+function saveWeather() {
+  localStorage.setItem('weather', JSON.stringify(weather));
+}
+
+function loadWeather() {
+  return JSON.parse(localStorage.getItem('weather'));
+}
+
 async function fetchWeatherData(cityName) {
   let weatherUrl = `https://api.openweathermap.org/data/2.5/weather?appid=${apiKey}&units=metric`;
   weatherUrl += `&q=${cityName}`;
@@ -52,6 +60,7 @@ async function setWeather(response) {
   weather.humidity = parsed.main.humidity;
   weather.windspeed = parsed.wind.speed;
   weather.city = parsed.name;
+  saveWeather();
 }
 
 function displayError(message) {
@@ -78,18 +87,20 @@ function render() {
 // EVENT LISTENERS
 document.addEventListener('DOMContentLoaded', async () => {
   appContainer.classList.toggle('loading');
-  const response = await fetchWeatherData(`nyeri`);
+  const response = await fetchWeatherData(weather.city || 'Nyeri');
   await setWeather(response);
 
   setTimeout(() => {
     appContainer.classList.toggle('loading');
+    render();
+    cityInput.value = '';
+    console.log(weather);
   }, 1000);
-  console.log(weather);
-  render();
 });
 
 searchButton.addEventListener('click', async () => {
   const city = cityInput.value.trim();
+  if (city === '') return;
   appContainer.classList.toggle('error', false);
   appContainer.classList.toggle('loading');
   const response = await fetchWeatherData(city);
@@ -98,9 +109,9 @@ searchButton.addEventListener('click', async () => {
   setTimeout(() => {
     appContainer.classList.toggle('loading');
     cityInput.value = '';
+    render();
+    console.log(weather);
   }, 1000);
-  console.log(weather);
-  render();
 });
 
 cityInput.addEventListener('keyup', (e) => {
