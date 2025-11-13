@@ -37,13 +37,26 @@ async function setWeather(rawData) {
   weather.city = parsed.name;
 }
 
+// RENDERING
+function render() {
+  cityTag.innerText = weather.city;
+  tempTag.innerText = Math.round(weather.temp);
+  descriptionTag.innerText = weather.description;
+  weatherImage.src = weather.icon;
+  feelTempSpan.innerText = weather.feelTemp;
+  humiditySpan.innerText = weather.humidity;
+  windspeedSpan.innerText = Math.round(weather.windspeed);
+}
+
 // EVENT LISTENERS
+
 document.addEventListener('DOMContentLoaded', async () => {
   appContainer.classList.toggle('loading');
-  const raw = await fetchWeatherData('nairobi');
+  const raw = await fetchWeatherData('cape town');
   await setWeather(raw);
   setTimeout(() => {
     appContainer.classList.toggle('loading');
   }, 1000);
   console.log(weather);
+  render();
 });
