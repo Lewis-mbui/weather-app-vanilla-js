@@ -1,3 +1,5 @@
+import { formatLocalDateTime } from "./utils/date.js";
+
 // MODEL/DATA
 const weather = loadWeather() || {};
 
@@ -60,6 +62,8 @@ async function setWeather(response) {
   weather.humidity = parsed.main.humidity;
   weather.windspeed = parsed.wind.speed;
   weather.city = parsed.name;
+  weather.date = formatLocalDateTime(parsed.dt, parsed.timezone).dateStr;
+  weather.time = formatLocalDateTime(parsed.dt, parsed.timezone).timeStr;
   saveWeather();
 }
 
@@ -82,6 +86,8 @@ function render() {
   feelTempSpan.innerText = weather.feelTemp;
   humiditySpan.innerText = weather.humidity;
   windspeedSpan.innerText = Math.round(weather.windspeed);
+  dateTag.innerText = weather.date;
+  timeTag.innerText = weather.time;
 }
 
 // EVENT LISTENERS
