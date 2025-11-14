@@ -1,9 +1,7 @@
-import { formatLocalDateTime, isDay } from "./utils/date.js";
-// import '../scripts/utils/forecast.js';
+import { formatLocalDateTime, isDay, getDayName } from "./utils/date.js";
 
 // MODEL/DATA
 const weather = loadWeather() || {};
-
 const apiKey = '21da1e6135372787111d84cdb752d862';
 
 
@@ -77,9 +75,11 @@ async function fetchForecast(city) {
   const forecasts = parsed.list;
   const obj = {};
 
+  // Every date is a key in obj whose value is an array
+  // containing forecast object for every 3hrs
   for (let forecast of forecasts) {
     const date = forecast.dt_txt.slice(0, 10);
-    console.log(date);
+    // console.log(date);
 
     if (!obj[date]) {
       obj[date] = [{
@@ -99,8 +99,9 @@ async function fetchForecast(city) {
       });
     }
   }
-
+// set forecast property on weather object
   weather.forecast = obj;
+  saveWeather();
 }
 
 function displayError(message) {
@@ -111,6 +112,87 @@ function displayError(message) {
     cityInput.setSelectionRange(cityInput.value.length, cityInput.value.length);
     errorContainer.innerText = message;
   }, 1000);
+}
+
+function forecastHtml(forecast) {
+  let html = '';
+  for (let key in forecast) {
+    const dayOfWeek = getDayName(key);
+    console.log(dayOfWeek);
+    const dayForecast = forecast[key];
+    const description = getDescription(dayForecast);
+    const icon = getIcon(dayForecast);
+    const tempRange = getTempRange(dayForecast);
+
+    html += `
+      <div class="forecast">
+        <p class="day">${dayOfWeek}</p>
+        <img src="/assets/icons/${icon}d.svg" alt="" class="forecast__image" />
+        <p class="temp-range">${tempRange[0]}° - ${tempRange[1]}°</p>
+        <p class="forecast__description">${description}</p>
+      </div>
+    `
+  }
+
+  return html;
+}
+
+function getDescription(dayForecast) {
+  const freq = {};
+  let freqDescription;
+  let max = 0;
+
+  for (let forecast of dayForecast) {
+    const {description} = forecast;
+    freq[description] = (freq[description] || 0) + 1;
+  }
+
+  for (let key in freq) {
+    // if all descriptions have same frequency
+    // we will get the latest one
+    if (freq[key] >= max) {
+      max = freq[key];
+      freqDescription = key;
+    }
+  }
+
+  console.log(freq, freqDescription);
+  return freqDescription;
+}
+
+function getIcon(dayForecast) {
+  const freq = {};
+  let freqIcon;
+  let max = 0;
+
+  for (let forecast of dayForecast) {
+    const iconNum = forecast.icon.slice(14, 16);
+    freq[iconNum] = (freq[iconNum]|| 0) + 1;
+  }
+
+  for (let key in freq) {
+    // if all icons have same frequency
+    // we will get the latest one
+    if (freq[key] >= max) {
+      max = freq[key];
+      freqIcon = key;
+    }
+  }
+
+  // console.log(freq, freqIcon);
+  return freqIcon;
+}
+
+function getTempRange(dayForecast) {
+  let minTemp = dayForecast[0].minTemp;
+  let maxTemp = dayForecast[0].maxTemp;
+
+  for (let forecast of dayForecast) {
+    if (forecast.minTemp < minTemp) minTemp = forecast.minTemp;
+    if (forecast.maxTemp > maxTemp) maxTemp = forecast.maxTemp;
+  }
+
+  return [Math.round(minTemp), Math.round(maxTemp)];
 }
 
 // RENDERING
@@ -127,6 +209,8 @@ function render() {
   dateTag.innerText = weather.date;
   timeTag.innerText = weather.time;
   appContainer.style.background = `url(/assets/images/background-${timeOfDay}.png)`;
+  console.log(weather.forecast);
+  forecastsContainer.innerHTML = forecastHtml(weather.forecast);
 }
 
 // EVENT LISTENERS
@@ -135,12 +219,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   const response = await fetchWeatherData(weather.city || 'Nyeri');
   await setWeather(response);
   await fetchForecast(weather.city || 'Nyeri');
+  console.log(weather);
 
   setTimeout(() => {
     appContainer.classList.toggle('loading');
     render();
     cityInput.value = '';
-    console.log(weather);
+    // console.log(weather);
   }, 1000);
 });
 
@@ -153,12 +238,13 @@ searchButton.addEventListener('click', async () => {
   const response = await fetchWeatherData(city);
   await setWeather(response);
   await fetchForecast(city);
+  // forecastHtml(weather.forecast);
 
   setTimeout(() => {
     appContainer.classList.toggle('loading');
     cityInput.value = '';
     render();
-    console.log(weather);
+    // console.log(weather);
   }, 1000);
 });
 
