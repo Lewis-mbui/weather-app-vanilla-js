@@ -98,7 +98,7 @@ main {
   padding: 3rem 2rem;
   color: var(--clr-neutral-100);
   border-radius: 1.4rem;
-  background: url(/assets/images/background-day.png);
+  /* background: url(/assets/images/background-day.png); */
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

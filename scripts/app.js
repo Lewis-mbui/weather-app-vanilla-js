@@ -1,10 +1,11 @@
 import { formatLocalDateTime, isDay } from "./utils/date.js";
+// import '../scripts/utils/forecast.js';
 
 // MODEL/DATA
 const weather = loadWeather() || {};
 
 const apiKey = '21da1e6135372787111d84cdb752d862';
-let forecastUrl = `api.openweathermap.org/data/2.5/forecast?appid=${apiKey}&units=metric`;
+
 
 // DOM
 const appContainer = document.querySelector('.js-container');
@@ -67,6 +68,41 @@ async function setWeather(response) {
   saveWeather();
 }
 
+async function fetchForecast(city) {
+  let forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?appid=${apiKey}&units=metric`;
+  forecastUrl += `&q=${city}`;
+
+  const response = await fetch(forecastUrl);
+  const parsed = await response.json();
+  const forecasts = parsed.list;
+  const obj = {};
+
+  for (let forecast of forecasts) {
+    const date = forecast.dt_txt.slice(0, 10);
+    console.log(date);
+
+    if (!obj[date]) {
+      obj[date] = [{
+        dt: forecast.dt_txt,
+        minTemp: forecast.main.temp_min,
+        maxTemp: forecast.main.temp_max,
+        description: forecast.weather[0].description,
+        icon: `/assets/icons/${forecast.weather[0].icon}.svg`
+      }];
+    } else {
+      obj[date].push({
+        dt: forecast.dt_txt,
+        minTemp: forecast.main.temp_min,
+        maxTemp: forecast.main.temp_max,
+        description: forecast.weather[0].description,
+        icon: `/assets/icons/${forecast.weather[0].icon}.svg`
+      });
+    }
+  }
+
+  weather.forecast = obj;
+}
+
 function displayError(message) {
   setTimeout(() => {
     appContainer.classList.toggle('loading', false);
@@ -98,6 +134,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   appContainer.classList.toggle('loading');
   const response = await fetchWeatherData(weather.city || 'Nyeri');
   await setWeather(response);
+  await fetchForecast(weather.city || 'Nyeri');
 
   setTimeout(() => {
     appContainer.classList.toggle('loading');
@@ -111,9 +148,11 @@ searchButton.addEventListener('click', async () => {
   const city = cityInput.value.trim();
   if (city === '') return;
   appContainer.classList.toggle('error', false);
+  appContainer.style.background = 'royalblue';
   appContainer.classList.toggle('loading');
   const response = await fetchWeatherData(city);
   await setWeather(response);
+  await fetchForecast(city);
 
   setTimeout(() => {
     appContainer.classList.toggle('loading');
