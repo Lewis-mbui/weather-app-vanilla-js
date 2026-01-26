@@ -105,7 +105,7 @@ function forecastHtml(forecast) {
 - **Loading state:** Spinner animation while fetching data.
 
 <p align="center">
-  <img src="assets/preview/loading-error.gif" width="650" alt="Loading & Error Handling">
+  <img src="assets/screenshots/error.png" width="650" alt="Loading & Error Handling">
 </p>
 
 ```js
