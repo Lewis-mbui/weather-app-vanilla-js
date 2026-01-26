@@ -93,6 +93,7 @@ main {
 
 .container {
   width: 90%;
+  max-width: 1040px;
   margin-inline: auto;
   position: relative;
   padding: 3rem 2rem;
@@ -103,8 +104,6 @@ main {
   background-position: center;
   background-size: cover;
   overflow: hidden;
-  max-width: 1040px;
-  margin-inline: auto;
 }
 
 /* HEADER SECTION */
